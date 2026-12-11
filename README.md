@@ -1,5 +1,18 @@
 # React + Vite
 
+## Serveur MySQL
+
+1. Copier `.env.example` vers `.env`.
+2. Renseigner les identifiants de votre base MySQL dans `.env`.
+3. Installer les dépendances avec `npm install`.
+4. Démarrer le serveur avec `npm run server`.
+
+Le serveur écoute par défaut sur `http://localhost:3000`. Vérifiez la
+connexion à la base avec `GET http://localhost:3000/api/health`.
+
+Pour le développement avec rechargement automatique du serveur, utilisez
+`npm run server:dev`.
+
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
 Currently, two official plugins are available:
