@@ -1,6 +1,9 @@
 import 'dotenv/config'
 import cors from 'cors'
 import express from 'express'
+import { existsSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import {
   closeDatabasePool,
   testDatabaseConnection,
@@ -8,6 +11,8 @@ import {
 
 const app = express()
 const port = Number(process.env.PORT || 3000)
+const serverDirectory = dirname(fileURLToPath(import.meta.url))
+const clientBuildDirectory = join(serverDirectory, '..', '..', 'dist')
 
 app.use(
   cors({
@@ -28,6 +33,13 @@ app.get('/api/health', async (_request, response) => {
     })
   }
 })
+
+if (existsSync(clientBuildDirectory)) {
+  app.use(express.static(clientBuildDirectory))
+  app.get('/{*splat}', (_request, response) => {
+    response.sendFile(join(clientBuildDirectory, 'index.html'))
+  })
+}
 
 app.use((_request, response) => {
   response.status(404).json({ error: 'Route introuvable' })

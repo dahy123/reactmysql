@@ -5,8 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:all": "concurrently --kill-others --names app,server --prefix-colors cyan,magenta \"npm run dev\" \"npm run server:dev\"",
     "server": "node src/server/server.js",
     "server:dev": "node --watch src/server/server.js",
+    "start": "node src/server/server.js",
     "build": "vite build",
     "lint": "oxlint",
     "preview": "vite preview"

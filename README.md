@@ -13,6 +13,9 @@ connexion à la base avec `GET http://localhost:3000/api/health`.
 Pour le développement avec rechargement automatique du serveur, utilisez
 `npm run server:dev`.
 
+Pour lancer simultanément l'application React et le serveur API, utilisez
+`npm run dev:all`.
+
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
 Currently, two official plugins are available:
